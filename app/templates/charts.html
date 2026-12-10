@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import source_badge %}
+{% block title %}DataLens - Charts{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Charts</h1>
+  {{ source_badge(dataset) }}
+</div>
+{% if presets %}
+<div class="card card-body mb-3">
+  <div class="small fw-bold mb-2">Ready-made charts</div>
+  <div class="d-flex flex-wrap gap-2">
+    {% for p in presets %}<a class="btn btn-outline-primary btn-sm" href="{{ url_for('main.charts', kind=p.kind, x=p.x, y=p.y, hue=p.hue) }}">{{ p.label }}</a>{% endfor %}
+  </div>
+</div>
+{% endif %}
+<form method="get" class="card card-body mb-3">
+  <div class="row g-2">
+    <div class="col-md-3"><label class="form-label small mb-1" for="kind">Chart type</label>
+      <select id="kind" name="kind" class="form-select">
+        <option value="">Choose...</option>
+        {% for k, label in kinds.items() %}<option value="{{ k }}" {{ 'selected' if kind == k }}>{{ label }}</option>{% endfor %}
+      </select></div>
+    {% for field, label, value in [('x', 'X column', x), ('y', 'Y column (optional)', y), ('hue', 'Group / colour (optional)', hue)] %}
+    <div class="col-md-3"><label class="form-label small mb-1" for="{{ field }}">{{ label }}</label>
+      <select id="{{ field }}" name="{{ field }}" class="form-select">
+        <option value="">(none)</option>
+        {% for c in columns %}<option value="{{ c }}" {{ 'selected' if value == c }}>{{ c }}</option>{% endfor %}
+      </select></div>
+    {% endfor %}
+  </div>
+  <div class="d-flex align-items-center gap-3 mt-3">
+    <button class="btn btn-primary" type="submit">Draw chart</button>
+    <span class="form-text m-0">Histogram: X numeric &middot; Bar/Pie: X category (Y numeric = average) &middot; Scatter: X and Y numeric &middot; Box: Y numeric, X = group &middot; Line: X date/number, Y numeric</span>
+  </div>
+</form>
+{% if image %}
+<div class="card card-body text-center">
+  <h2 class="h6 text-start">{{ title }}</h2>
+  <img class="img-fluid" src="data:image/png;base64,{{ image }}" alt="{{ title }}">
+  <div class="d-flex justify-content-between align-items-center mt-2">
+    <span class="footer-note">Drawn from the current dataset. Missing values are left out.</span>
+    <a class="btn btn-success btn-sm" href="{{ url_for('main.charts_download', kind=kind, x=x, y=y, hue=hue) }}">Save chart as PNG</a>
+  </div>
+</div>
+{% else %}
+<div class="card card-body text-muted">Choose a chart type and columns, then click <em>Draw chart</em>.</div>
+{% endif %}
+{% endblock %}

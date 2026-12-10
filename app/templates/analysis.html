@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% from "_macros.html" import source_badge %}
+{% block title %}DataLens - Analysis{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Analysis</h1>
+  <div class="d-flex gap-2 align-items-center">
+    <a class="btn btn-success btn-sm" href="{{ url_for('main.analysis_download', **download_args) }}">Download statistics (CSV)</a>
+    {{ source_badge(dataset) }}
+  </div>
+</div>
+
+<div class="card mb-3"><div class="card-header">1. Dataset overview and cleaning</div><div class="card-body">
+  <div class="row text-center g-2 mb-3">
+    {% for label, value in [('Records', overview.records), ('Columns', overview.columns), ('Numeric', overview.numeric), ('Categorical', overview.categorical), ('Date', overview.datetime), ('Text', overview.text), ('Missing cells', overview.missing_cells ~ ' (' ~ overview.missing_pct ~ '%)'), ('Complete rows', overview.complete_rows)] %}
+    <div class="col"><div class="border rounded p-2 bg-white"><div class="fw-bold">{{ value }}</div><div class="small text-muted">{{ label }}</div></div></div>
+    {% endfor %}
+  </div>
+  <p class="mb-1 small"><strong>What the loader did:</strong>
+    {{ report.rows_read }} rows read &rarr; {{ report.rows_final }} kept.
+    Empty rows removed: {{ report.empty_rows_dropped }}.
+    Duplicate rows: {{ report.duplicates_found }} found, {{ report.duplicates_removed }} removed.
+    {% for col, bad in report.text_to_numeric.items() %}Column <code>{{ col }}</code> read as numbers ({{ bad }} invalid value(s) set to missing). {% endfor %}
+    {% if report.date_columns %}Date column(s) detected: {{ report.date_columns|join(', ') }}.{% endif %}
+    Missing values stay empty (shown as N/A) and are left out of statistics and charts.</p>
+</div></div>
+
+<div class="card mb-3"><div class="card-header">2. Dataset structure: attributes and data types</div>
+  <table class="table table-sm table-bordered mb-0 bg-white small">
+    <thead><tr><th>Column</th><th>Type</th><th>Non-missing</th><th>Missing</th><th>Distinct</th><th>Example values</th></tr></thead>
+    <tbody>{% for c in profile %}<tr><td>{{ c.column }}</td><td><span class="badge text-bg-secondary">{{ c.type }}</span></td><td>{{ c.non_null }}</td><td>{{ c.missing }} ({{ c.missing_pct }}%)</td><td>{{ c.unique }}</td><td>{{ c.examples }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+
+<div class="card mb-3"><div class="card-header">3. Numeric summary (count, average, spread, minimum, quartiles, maximum)</div>
+  {% if numeric %}
+  <table class="table table-sm table-bordered mb-0 bg-white small">
+    <thead><tr><th>Column</th><th>Count</th><th>Mean</th><th>Std dev</th><th>Min</th><th>25%</th><th>Median</th><th>75%</th><th>Max</th></tr></thead>
+    <tbody>{% for n in numeric %}<tr><td>{{ n.column }}</td><td>{{ n.count }}</td><td>{{ n.mean }}</td><td>{{ n.std }}</td><td>{{ n.min }}</td><td>{{ n.q1 }}</td><td>{{ n.median }}</td><td>{{ n.q3 }}</td><td>{{ n.max }}</td></tr>{% endfor %}</tbody>
+  </table>
+  <div class="card-body small text-muted">The mean is the typical value; the standard deviation shows how spread out values are; the median splits the records in half, so a mean far from the median hints at outliers or skew.</div>
+  {% else %}<div class="card-body text-muted">This dataset has no numeric columns.</div>{% endif %}</div>
+
+<div class="card mb-3"><div class="card-header">4. Category counts and percentages</div><div class="card-body">
+  <form method="get" class="d-flex gap-2 mb-2">
+    <input type="hidden" name="grp" value="{{ grp }}"><input type="hidden" name="val" value="{{ val }}">
+    <select name="cat" class="form-select w-auto" aria-label="Column to count">{% for c in columns %}<option value="{{ c }}" {{ 'selected' if c == cat }}>{{ c }}</option>{% endfor %}</select>
+    <button class="btn btn-outline-primary btn-sm" type="submit">Count</button>
+  </form>
+  {% if counts %}
+  <table class="table table-sm table-bordered bg-white small mb-1">
+    <thead><tr><th>{{ cat }}</th><th>Records</th><th>Percent</th><th style="width:40%"></th></tr></thead>
+    <tbody>{% for r in counts.rows %}<tr><td>{{ r.value }}</td><td>{{ r.count }}</td><td>{{ r.pct }}%</td><td><div class="bar" style="width:{{ r.pct }}%;height:12px"></div></td></tr>{% endfor %}</tbody>
+  </table>
+  <p class="small text-muted mb-0">Most common value: <strong>{{ counts.rows[0].value }}</strong> ({{ counts.rows[0].pct }}% of records). Showing {{ counts.shown }} of {{ counts.distinct }} distinct values{% if counts.missing %}; {{ counts.missing }} record(s) have no value{% endif %}.</p>
+  {% endif %}
+</div></div>
+
+<div class="card mb-3"><div class="card-header">5. Group summary: a numeric column compared across groups</div><div class="card-body">
+  {% if groups and numerics %}
+  <form method="get" class="d-flex gap-2 flex-wrap mb-2">
+    <input type="hidden" name="cat" value="{{ cat }}">
+    <select name="val" class="form-select w-auto" aria-label="Numeric column">{% for c in numerics %}<option value="{{ c }}" {{ 'selected' if c == val }}>{{ c }}</option>{% endfor %}</select>
+    <span class="align-self-center small">by</span>
+    <select name="grp" class="form-select w-auto" aria-label="Group column">{% for c in groups %}<option value="{{ c }}" {{ 'selected' if c == grp }}>{{ c }}</option>{% endfor %}</select>
+    <button class="btn btn-outline-primary btn-sm" type="submit">Summarize</button>
+  </form>
+  {% if group %}
+  <table class="table table-sm table-bordered bg-white small mb-1">
+    <thead><tr><th>{{ grp }}</th><th>Records</th><th>Mean {{ val }}</th><th>Median</th><th>Min</th><th>Max</th></tr></thead>
+    <tbody>{% for r in group.rows %}<tr><td>{{ r.group }}</td><td>{{ r.count }}</td><td>{{ r.mean }}</td><td>{{ r.median }}</td><td>{{ r.min }}</td><td>{{ r.max }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% if group.rows|length > 1 %}<p class="small text-muted mb-0">Highest average {{ val }}: <strong>{{ group.rows[0].group }}</strong> ({{ group.rows[0].mean }}); lowest: <strong>{{ group.rows[-1].group }}</strong> ({{ group.rows[-1].mean }}); overall average {{ group.overall_mean }}.</p>{% endif %}
+  {% endif %}
+  {% else %}<p class="text-muted mb-0">A group summary needs at least one category column and one numeric column.</p>{% endif %}
+</div></div>
+
+<div class="card mb-4"><div class="card-header">6. Strongest relationships between numeric columns</div><div class="card-body">
+  {% if correlations %}
+  <ul class="mb-1">{% for c in correlations %}<li class="small">{{ c.note }}</li>{% endfor %}</ul>
+  <p class="small text-muted mb-0">r runs from -1 to +1. A strong relationship means the two columns move together; it does not prove that one causes the other.</p>
+  {% else %}<p class="text-muted mb-0">At least two numeric columns with varying values are needed.</p>{% endif %}
+</div></div>
+<div class="card mb-4"><div class="card-header">7. Pass / fail split</div><div class="card-body">
+  {% if numerics %}
+  <form method="get" class="d-flex gap-2 flex-wrap align-items-center mb-2">
+    <input type="hidden" name="cat" value="{{ cat }}"><input type="hidden" name="grp" value="{{ grp }}"><input type="hidden" name="val" value="{{ val }}">
+    <span class="small">Students with</span>
+    <select name="pfc" class="form-select w-auto" aria-label="Score column">{% for c in numerics %}<option value="{{ c }}" {{ 'selected' if c == pfc }}>{{ c }}</option>{% endfor %}</select>
+    <span class="small">at or above</span>
+    <input name="pfm" class="form-control w-auto" style="max-width:90px" value="{{ pfm }}" aria-label="Pass mark">
+    <span class="small">pass.</span>
+    <button class="btn btn-outline-primary btn-sm" type="submit">Calculate</button>
+  </form>
+  {% if split %}
+  <div class="row text-center g-2">
+    <div class="col"><div class="border rounded p-2 bg-white"><div class="fw-bold">{{ split.passed }} ({{ split.pass_pct }}%)</div><div class="small text-muted">Pass</div></div></div>
+    <div class="col"><div class="border rounded p-2 bg-white"><div class="fw-bold">{{ split.failed }} ({{ split.fail_pct }}%)</div><div class="small text-muted">Fail</div></div></div>
+    <div class="col"><div class="border rounded p-2 bg-white"><div class="fw-bold">{{ split.total }}</div><div class="small text-muted">Records with a value</div></div></div>
+  </div>
+  {% endif %}
+  {% else %}<p class="text-muted mb-0">A pass/fail split needs a numeric column.</p>{% endif %}
+</div></div>
+{% endblock %}

@@ -1,0 +1,32 @@
+test_chart_text_column (test_app.ChartExportTests.test_chart_text_column) ... ok
+test_export_keeps_whole_numbers (test_app.ChartExportTests.test_export_keeps_whole_numbers) ... ok
+test_filter_non_numeric_value (test_app.DashboardTests.test_filter_non_numeric_value) ... ok
+test_pagination (test_app.DashboardTests.test_pagination) ... ok
+test_search_match (test_app.DashboardTests.test_search_match) ... ok
+test_search_no_match (test_app.DashboardTests.test_search_no_match) ... ok
+test_sort_descending (test_app.DashboardTests.test_sort_descending) ... ok
+test_bad_pass_mark_is_reported (test_app.FinalFeatureTests.test_bad_pass_mark_is_reported) ... ok
+test_chart_download_with_bad_choice_redirects (test_app.FinalFeatureTests.test_chart_download_with_bad_choice_redirects) ... ok
+test_chart_presets_and_png_download (test_app.FinalFeatureTests.test_chart_presets_and_png_download) ... ok
+test_pass_fail_split (test_app.FinalFeatureTests.test_pass_fail_split) ... ok
+test_search_by_student_id_and_filter_by_grade (test_app.FinalFeatureTests.test_search_by_student_id_and_filter_by_grade) ... ok
+test_statistics_download (test_app.FinalFeatureTests.test_statistics_download) ... ok
+test_student_performance_dataset (test_app.InstructorDatasetTest.test_student_performance_dataset) ... ok
+test_chart_errors_are_friendly (test_app.Milestone4Tests.test_chart_errors_are_friendly) ... ok
+test_cleaning_report (test_app.Milestone4Tests.test_cleaning_report) ... ok
+test_group_summary_and_correlation (test_app.Milestone4Tests.test_group_summary_and_correlation) ... ok
+test_range_filter (test_app.Milestone4Tests.test_range_filter) ... ok
+test_unknown_dataset_name_rejected (test_app.Milestone4Tests.test_unknown_dataset_name_rejected) ... ok
+test_four_views_load (test_app.NavigationTests.test_four_views_load) ... ok
+test_unknown_page_is_404 (test_app.NavigationTests.test_unknown_page_is_404) ... ok
+test_empty_file (test_app.UploadTests.test_empty_file) ... ok
+test_error_keeps_previous_data (test_app.UploadTests.test_error_keeps_previous_data) ... ok
+test_no_file (test_app.UploadTests.test_no_file) ... ok
+test_success_redirects_and_shows_file (test_app.UploadTests.test_success_redirects_and_shows_file) ... ok
+test_unsupported_type (test_app.UploadTests.test_unsupported_type) ... ok
+test_full_workflow (test_app.WorkflowTest.test_full_workflow) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.927s
+
+OK

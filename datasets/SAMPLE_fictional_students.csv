@@ -1,0 +1,65 @@
+student_id,major,year,gpa,credits_completed,study_hours_week,enrolled_on,scholarship
+S013,Engineering,4,3.32,118,27.7,2024-03-27,No
+S018,Computer Science,1,2.99,24,14.3,2023-01-04,No
+S040,Biology,2,3.69,60,29.1,2023-07-16,Yes
+S023,Mathematics,3,3.34,70,26.2,2024-04-18,No
+S019,Business,2,2.3,57,4.8,2024-03-21,No
+S047,Biology,1,3.12,25,13.7,2024-04-04,Yes
+S050,Engineering,4,3.1,91,15.3,2025-11-14,No
+S012,Biology,1,?,18,5.3,2025-05-05,No
+S020,Engineering,1,2.76,18,12.2,2025-08-15,No
+S027,Computer Science,1,1.87,23,11.5,2022-06-26,No
+S039,Biology,2,2.45,55,8.0,2024-11-12,Yes
+S038,Biology,4,2.76,n/a,13.7,2025-02-22,Yes
+S037,Biology,2,2.08,56,9.8,2025-05-18,Yes
+S008,Business,1,3.37,27,29.4,2023-03-25,No
+S053,Computer Science,3,2.63,89,4.4,2025-12-10,Yes
+S024,Biology,2,2.3,42,,2023-07-24,No
+S029,Mathematics,2,2.2,47,13.1,2025-01-05,No
+S009,Engineering,3,2.9,79,13.8,2025-06-20,Yes
+S011,Business,4,2.88,118,18.2,2023-01-15,No
+S049,Mathematics,1,3.01,28,16.0,2023-01-01,No
+S026,Biology,3,2.49,84,24.6,2025-04-04,Yes
+S003,Biology,1,2.44,26,5.5,2022-07-02,No
+S007,Engineering,3,3.24,87,24.2,2024-06-24,No
+S028,Business,2,3.38,55,23.9,2022-07-26,No
+S021,Mathematics,3,2.53,78,4.4,2022-12-06,Yes
+S020,Engineering,1,2.76,18,12.2,2025-08-15,No
+S060,Business,2,2.69,48,18.4,2022-01-05,No
+S045,Computer Science,2, 3.4 ,56,11.2,2024-05-01,Yes
+S010,Computer Science,3,3.35,79,25.5,2024-11-03,No
+S022,Mathematics,3,3.68,67,28.6,2024-09-01,No
+S034,Mathematics,1,3.53,23,23.7,2022-03-16,No
+S046,Computer Science,2,3.54,46,19.0,2024-02-15,No
+S059,Mathematics,4,3.28,115,25.1,2022-09-05,No
+S025,Mathematics,3,abc,82,15.8,2024-04-23,No
+S055,Engineering,2,2.4,46,3.0,2024-07-03,No
+S052,Engineering,1,3.57,19,25.4,2023-12-09,Yes
+S015,Engineering,2,2.56,54,8.5,2024-01-05,No
+S014,Computer Science,3,2.78,87,13.6,2023-04-05,Yes
+S056,Business,2,2.99,54,20.4,2022-01-03,Yes
+S042,Mathematics,4,2.96,120,17.5,2024-07-11,No
+S057,Mathematics,3,2.82,89,13.2,2023-02-19,No
+S054,Mathematics,4,1.94,94,6.4,2024-06-11,Yes
+S031,  Biology ,2,2.62,50,2.4,2022-04-27,No
+S051,Engineering,2,2.67,55,10.6,2024-11-05,
+S034,Mathematics,1,3.53,23,23.7,2022-03-16,No
+S043,Computer Science,2,4.0,48,28.9,2023-05-09,No
+S006,Business,4,2.83,109,7.8,2024-10-15,Yes
+,,,,,,,
+S033,Mathematics,4,3.29,119,27.5,2022-09-05,No
+S048,Biology,3,2.26,88,7.1,2024-09-25,No
+S005,Computer Science,2,N/A,56,24.9,2022-09-23,No
+S030,Mathematics,4,2.8,118,6.1,2023-03-18,Yes
+S001,Computer Science,1,2.89,30,11.1,2023-06-19,Yes
+S017,Biology,1,3.09,23,24.3,2022-07-02,Yes
+S032,Engineering,2,2.43,58,8.0,2023-05-18,Yes
+S016,Computer Science,2,3.32,54,17.9,2025-09-20,No
+S044,Biology,4,3.67,114,23.2,2025-05-13,No
+S035,Biology,4,2.14,92,3.7,2024-01-08,Yes
+S009,Engineering,3,2.9,79,13.8,2025-06-20,Yes
+S002,Engineering,4,2.65,95,4.4,2022-02-18,No
+S041,Business,4,3.47,94,21.8,2022-06-03,No
+S004,Mathematics,3,3.79,83,26.0,2024-09-04,No
+S036,Business,4,2.97,120,23.6,2023-02-15,No
+S058,Business,4,3.47,107,27.0,2023-08-05,Yes

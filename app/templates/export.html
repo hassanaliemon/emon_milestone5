@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_macros.html" import source_badge %}
+{% block title %}DataLens - Export{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Export</h1>
+  {{ source_badge(dataset) }}
+</div>
+<div class="card card-body">
+  <p>{% if filtered %}Your current search/filter matches <strong>{{ count }}</strong> of {{ total }} rows.{% else %}The full table has <strong>{{ count }}</strong> rows.{% endif %}
+  They can be downloaded as a CSV file. Missing values are exported as empty cells.</p>
+  <a class="btn btn-success align-self-start" href="{{ url_for('main.export_download', **export_args) }}">Download CSV ({{ count }} rows)</a>
+  {% if filtered %}<a class="mt-2" href="{{ url_for('main.export') }}">Export the full table instead</a>{% endif %}
+</div>
+{% endblock %}

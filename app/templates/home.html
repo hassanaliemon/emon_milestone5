@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_macros.html" import source_badge %}
+{% block title %}DataLens - Home{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-9">
+    <h1 class="h3">DataLens: Research Data Explorer</h1>
+    <p class="text-muted">Load any CSV or Excel dataset, then view, search, filter, analyze and chart it without writing code.</p>
+    <p>Current data: {{ source_badge(dataset) }} &middot; {{ dataset.total_rows }} rows, {{ dataset.columns|length }} columns</p>
+
+    <form method="post" enctype="multipart/form-data" class="card card-body mb-3">
+      <label for="dataset" class="form-label fw-bold">Upload a dataset file</label>
+      <input class="form-control" type="file" id="dataset" name="dataset">
+      <div class="form-text">Supported formats: .csv, .xlsx (max 10 MB)</div>
+      <div class="form-check mt-2">
+        <input class="form-check-input" type="checkbox" name="keep_duplicates" id="keep1">
+        <label class="form-check-label" for="keep1">Keep duplicate rows (by default exact duplicates are removed)</label>
+      </div>
+      <button class="btn btn-primary mt-3 align-self-start" type="submit">Load Dataset</button>
+    </form>
+
+    <form method="post" action="{{ url_for('main.load_dataset') }}" class="card card-body mb-3">
+      <label for="name" class="form-label fw-bold">Or load a file from the datasets folder</label>
+      <div class="d-flex gap-2">
+        <select class="form-select" id="name" name="name">
+          <option value="">Choose a dataset...</option>
+          {% for n in dataset_files %}<option value="{{ n }}">{{ n }}</option>{% endfor %}
+        </select>
+        <button class="btn btn-outline-primary" type="submit">Load</button>
+      </div>
+      <div class="form-text">{{ dataset_files|length }} file(s) available. Put any .csv or .xlsx file in the <code>datasets</code> folder to list it here.</div>
+    </form>
+
+    <div class="d-flex gap-3 align-items-center">
+      <a href="{{ url_for('main.dashboard') }}">View the data</a>
+      <a href="{{ url_for('main.analysis_page') }}">Analysis</a>
+      {% if not dataset.is_placeholder %}
+      <form method="post" action="{{ url_for('main.reset') }}"><button class="btn btn-sm btn-outline-secondary" type="submit">Switch back to placeholder data</button></form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

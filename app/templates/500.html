@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Something went wrong{% endblock %}
+{% block content %}
+<h1 class="h4">Something went wrong</h1>
+<p>The application hit an unexpected problem. <a href="{{ url_for('main.home') }}">Back to Home</a></p>
+{% endblock %}

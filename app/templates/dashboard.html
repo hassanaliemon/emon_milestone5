@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% from "_macros.html" import source_badge %}
+{% block title %}DataLens - Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Dashboard</h1>
+  {{ source_badge(dataset) }}
+</div>
+<form method="get" class="mb-3">
+  {% if params.sort %}<input type="hidden" name="sort" value="{{ params.sort }}"><input type="hidden" name="dir" value="{{ params.direction }}">{% endif %}
+  <div class="row g-2 mb-2">
+    <div class="col-md-9"><input name="q" class="form-control" placeholder="Search records (e.g. a Student ID such as S0042)" value="{{ params.q }}" aria-label="Search"></div>
+    <div class="col-md-3 d-grid"><button class="btn btn-primary" type="submit">Search</button></div>
+  </div>
+  <div class="row g-2">
+    <div class="col-md-3">
+      <select name="column" class="form-select" aria-label="Column">
+        <option value="">Filter column...</option>
+        {% for c in columns %}<option value="{{ c }}" {{ 'selected' if params.column == c }}>{{ c }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <select name="operator" class="form-select" aria-label="Operator">
+        <option value="">Operator...</option>
+        {% for k, label in [('contains','contains'),('equals','equals'),('gt','greater than'),('lt','less than'),('between','between (range)')] %}
+        <option value="{{ k }}" {{ 'selected' if params.operator == k }}>{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2"><input name="value" class="form-control" placeholder="Value / from" value="{{ params.value }}" aria-label="Filter value"></div>
+    <div class="col-md-2"><input name="value2" class="form-control" placeholder="To (range only)" value="{{ params.value2 }}" aria-label="Range upper value"></div>
+    <div class="col-md-2 d-flex gap-2">
+      <button class="btn btn-outline-primary" type="submit">Apply</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('main.dashboard') }}">Reset</a>
+    </div>
+  </div>
+</form>
+<div class="row">
+  <div class="col-12">
+    <div class="table-responsive">
+    <table class="table table-sm table-bordered bg-white dl-table">
+      <thead><tr>
+        {% for c in columns %}<th><a class="sort-link" href="{{ sort_url(c) }}">{{ c|replace("_","_​") }}{% if params.sort == c %} {{ '&#9650;'|safe if params.direction == 'asc' else '&#9660;'|safe }}{% endif %}</a></th>{% endfor %}
+      </tr></thead>
+      <tbody>
+      {% for r in rows %}
+        <tr>{% for c in columns %}<td>{% if r[c] is none %}<span class="na">N/A</span>{% else %}{{ r[c] }}{% endif %}</td>{% endfor %}</tr>
+      {% else %}
+        <tr><td colspan="{{ columns|length }}" class="text-center text-muted">No rows to show.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    <div class="d-flex justify-content-between align-items-center">
+      <span class="text-muted small">{{ matches }} record(s){{ ' matched' if params.has_filters }} &middot; page {{ page }} of {{ pages }}</span>
+      <div class="d-flex gap-2">
+        <a class="btn btn-sm btn-outline-secondary {{ 'disabled' if page <= 1 }}" href="{{ page_url(page - 1) }}">&laquo; Previous</a>
+        <a class="btn btn-sm btn-outline-secondary {{ 'disabled' if page >= pages }}" href="{{ page_url(page + 1) }}">Next &raquo;</a>
+        <a class="btn btn-sm btn-success" href="{{ url_for('main.export', **export_args) }}">Export these rows</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 mt-3">
+    <div class="card card-stat">
+      <div class="card-header">Summary statistics</div>
+      <ul class="list-group list-group-flush stat-grid">
+      {% for s in stats %}
+        <li class="list-group-item">
+          <strong>{{ s.column }}</strong> <span class="badge text-bg-secondary">{{ s.dtype }}</span><br>
+          missing: {{ s.missing }}{% if s.mean is not none %} &middot; mean: {{ s.mean }}{% endif %}{% if s.std is not none %} &middot; std: {{ s.std }}{% endif %}
+        </li>
+      {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

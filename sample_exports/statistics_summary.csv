@@ -1,0 +1,27 @@
+Overview
+metric,value
+Total records,200
+Columns,10
+Missing cells,0
+Complete rows,200
+
+Numeric summary
+column,count,mean,std,min,q1,median,q3,max
+Academic_Year,200,2.48,1.13,1.0,1.0,2.5,3.0,4.0
+Study_Hours_Per_Week,200,16.17,8.44,2.0,8.0,17.0,24.0,30.0
+Attendance_Percent,200,78.74,12.9,55.0,68.0,78.0,90.0,100.0
+Assignment_Score,200,70.39,12.58,39.0,61.0,72.0,78.0,100.0
+Midterm_Score,200,70.19,12.43,36.0,61.0,70.0,80.0,100.0
+Final_Exam_Score,200,70.17,13.41,38.0,61.0,69.0,81.0,100.0
+Overall_Score,200,70.24,10.31,44.1,63.4,69.35,77.22,94.1
+
+Group summary
+group,count,mean,median,min,max
+Information Technology,41,72.39,72.7,52.9,93.7
+Cybersecurity,51,71.41,70.2,51.7,92.3
+Computer Science,53,69.49,68.6,44.1,94.1
+Data Science,55,68.29,67.0,45.2,92.2
+
+Pass / fail
+column,threshold,passed,failed,pass_pct,fail_pct
+Overall_Score,60.0,166,34,83.0,17.0

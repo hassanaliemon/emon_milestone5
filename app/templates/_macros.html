@@ -1,0 +1,4 @@
+{% macro source_badge(dataset) %}
+{% if dataset.is_placeholder %}<span class="placeholder-badge">PLACEHOLDER DATA - not a real dataset</span>
+{% else %}<span class="source-badge">Loaded file: {{ dataset.source_name }}</span>{% endif %}
+{% endmacro %}
