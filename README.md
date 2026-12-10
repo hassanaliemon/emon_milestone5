@@ -62,7 +62,9 @@ sample_exports/    CSV and PNG files exported from the running app
 screenshots/       website screenshots
 testing_evidence/  unit test output and test case results
 tests/             automated tests
-run.py  requirements.txt  README.md
+run.py
+requirements.txt
+README.md
 ```
 
 ## 9. Known limitations
